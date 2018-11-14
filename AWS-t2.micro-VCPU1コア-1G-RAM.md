@@ -19,30 +19,28 @@ wrk -t4 -c10 -d10s {uri}
 Apache
 
 ```
-  4 threads and 10 connections
+wrk -t4 -c400 -d10s {uri}
+
+Running 10s test @ http://swoolebench.bitnauts.co.jp:80/
+  4 threads and 400 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency    23.43ms   81.60ms   1.01s    97.72%
-    Req/Sec   159.71     26.18   250.00     76.75%
-  6399 requests in 10.06s, 1.09MB read
-Requests/sec:    636.03
-Transfer/sec:    111.29KB
+    Latency    84.05ms   32.62ms   1.39s    91.72%
+    Req/Sec   246.06    108.09   505.00     65.56%
+  9740 requests in 10.08s, 1.66MB read
+  Socket errors: connect 153, read 0, write 0, timeout 116
+Requests/sec:    966.30
+Transfer/sec:    169.03KB
 ```
 
 Swoole
 
 ```
-  4 threads and 10 connections
+  4 threads and 400 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency     5.69ms    0.89ms  15.01ms   78.23%
-    Req/Sec   352.30     32.49   424.00     74.25%
-  14051 requests in 10.02s, 2.68MB read
-Requests/sec:   1402.13
-Transfer/sec:    273.85KB
+    Latency    39.22ms   50.46ms 910.47ms   97.93%
+    Req/Sec     1.77k   288.92     2.24k    61.87%
+  70194 requests in 10.03s, 13.39MB read
+  Socket errors: connect 153, read 0, write 0, timeout 0
+Requests/sec:   6998.46
+Transfer/sec:      1.33MB
 ```
-
-## 304 Not-Modified Test
-
-```
-wrk -t4 -c10 -d10s -H 'if-none-match:4025730522' {uri}
-```
-200 OK Testとほぼ変わらず
