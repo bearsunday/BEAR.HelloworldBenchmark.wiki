@@ -19,8 +19,6 @@ wrk -t4 -c10 -d10s {uri}
 Apache
 
 ```
-wrk -t4 -c400 -d10s {uri}
-
 Running 10s test @ http://swoolebench.bitnauts.co.jp:80/
   4 threads and 400 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
