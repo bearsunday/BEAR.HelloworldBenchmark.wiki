@@ -19,7 +19,6 @@ wrk -t4 -c10 -d10s {uri}
 Apache
 
 ```
-Running 10s test @ http://swoolebench.bitnauts.co.jp:80/
   4 threads and 400 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
     Latency    84.05ms   32.62ms   1.39s    91.72%
