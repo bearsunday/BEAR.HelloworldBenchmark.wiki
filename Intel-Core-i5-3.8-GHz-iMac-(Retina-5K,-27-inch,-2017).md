@@ -7,38 +7,33 @@ Intel Core i5 3.8 GHz iMac (Retina 5K, 27-inch, 2017)
 ## Parameters
 
 ```
-wrk -t4 -c10 -d10s {uri}
+wrk -t4 -c100 -d10s {uri}
 ```
 ## 200 OK Test
-
-```
-wrk -t4 -c10 -d10s {uri}
-```
 
 Apache
 
 ```
 Running 10s test @ http://127.0.0.1:80/
-  4 threads and 10 connections
+  4 threads and 100 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency    16.82ms   33.61ms 251.70ms   86.74%
-    Req/Sec   773.95    380.71     1.59k    65.74%
-  30775 requests in 10.04s, 8.81MB read
-Requests/sec:   3065.97
-Transfer/sec:      0.88MB
+    Latency   148.59ms  218.59ms   1.50s    83.57%
+    Req/Sec     0.93k     0.87k    3.17k    80.43%
+  30410 requests in 10.03s, 8.70MB read
+Requests/sec:   3030.46
+Transfer/sec:      0.87MB
 ```
 
 Swoole
 
 ```
-http://127.0.0.1:8080
 Running 10s test @ http://127.0.0.1:8080/
-  4 threads and 10 connections
+  4 threads and 100 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency   340.88us  748.01us  32.02ms   98.91%
-    Req/Sec     6.92k     2.29k   11.89k    64.27%
-  277701 requests in 10.10s, 52.97MB read
-Requests/sec:  27495.03
-
+    Latency     4.04ms    3.64ms  94.39ms   93.73%
+    Req/Sec     6.80k     1.59k   11.92k    71.46%
+  272695 requests in 10.10s, 52.01MB read
+Requests/sec:  26994.03
+Transfer/sec:      5.15MB
 ```
 
