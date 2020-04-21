@@ -55,6 +55,10 @@ Requests/sec:  17379.66
 Transfer/sec:      3.31MB
 ```
 
+---
+以下参考
+
+
 Apache `no preaload` + `compiled-autoload`
 
 ```
@@ -78,4 +82,19 @@ Running 10s test @ http://127.0.0.1/
   54027 requests in 10.10s, 10.98MB read
 Requests/sec:   5349.23
 Transfer/sec:      1.09MB
+```
+
+Swooleでスレッドを4に
+
+```
+wrk -t4 http://127.0.0.1:8080/
+```
+```
+  4 threads and 10 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.97ms    5.22ms 125.29ms   97.31%
+    Req/Sec     6.49k     0.96k    8.73k    79.60%
+  259458 requests in 10.10s, 49.49MB read
+Requests/sec:  25690.37
+Transfer/sec:      4.90MB
 ```
